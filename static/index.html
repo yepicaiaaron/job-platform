@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aaron's Job Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #8b5cf6;
+            --accent: #06b6d4;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --bg-dark: #0f172a;
+            --bg-card: #1e293b;
+            --bg-hover: #334155;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --border: #334155;
+            --shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .logo h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo p {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px -10px var(--primary);
+        }
+
+        .btn-secondary {
+            background: var(--bg-card);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: var(--bg-hover);
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow);
+        }
+
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .stat-icon.blue { background: rgba(99, 102, 241, 0.2); }
+        .stat-icon.green { background: rgba(16, 185, 129, 0.2); }
+        .stat-icon.purple { background: rgba(139, 92, 246, 0.2); }
+        .stat-icon.orange { background: rgba(245, 158, 11, 0.2); }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+
+        .stat-change {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            font-size: 0.875rem;
+            margin-top: 0.5rem;
+        }
+
+        .stat-change.positive { color: var(--success); }
+        .stat-change.negative { color: var(--danger); }
+
+        /* Filters */
+        .filters {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border);
+        }
+
+        .filters-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .filters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .filter-group label {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .filter-input {
+            padding: 0.75rem 1rem;
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-size: 0.875rem;
+            transition: all 0.3s ease;
+        }
+
+        .filter-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        /* Jobs Grid */
+        .jobs-section {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+        }
+
+        .jobs-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .jobs-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .jobs-count {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+
+        .job-card {
+            background: var(--bg-dark);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .job-card:hover {
+            border-color: var(--primary);
+            transform: translateX(4px);
+        }
+
+        .job-card.applied {
+            opacity: 0.6;
+            border-left: 4px solid var(--success);
+        }
+
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.75rem;
+        }
+
+        .job-title-section {
+            flex: 1;
+        }
+
+        .job-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .job-company {
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        .job-match-score {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+
+        .job-details {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .job-detail {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+
+        .job-description {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .job-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .job-source {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.375rem 0.75rem;
+            background: var(--bg-hover);
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            text-transform: uppercase;
+        }
+
+        .job-actions {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .btn-small {
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(4px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--bg-card);
+            border-radius: 16px;
+            width: 90%;
+            max-width: 700px;
+            max-height: 90vh;
+            overflow-y: auto;
+            border: 1px solid var(--border);
+        }
+
+        .modal-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .modal-close:hover {
+            color: var(--text-primary);
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+        }
+
+        .modal-footer {
+            padding: 1.5rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+        }
+
+        /* Loading */
+        .loading {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 3rem;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid var(--border);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+
+            .header {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .job-header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .job-details {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon">💼</div>
+                <div>
+                    <h1>Job Platform</h1>
+                    <p>Aggregated from Email, LinkedIn & More</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button class="btn btn-secondary" onclick="refreshJobs()">
+                    🔄 Refresh
+                </button>
+                <button class="btn btn-primary" onclick="exportJobs()">
+                    📥 Export
+                </button>
+            </div>
+        </header>
+
+        <!-- Stats -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div>
+                        <div class="stat-value" id="total-jobs">0</div>
+                        <div class="stat-label">Total Jobs</div>
+                    </div>
+                    <div class="stat-icon blue">📊</div>
+                </div>
+                <div class="stat-change positive">
+                    ↗ Aggregated from all sources
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div>
+                        <div class="stat-value" id="high-match">0</div>
+                        <div class="stat-label">High Match (>80%)</div>
+                    </div>
+                    <div class="stat-icon green">🎯</div>
+                </div>
+                <div class="stat-change positive">
+                    ↗ Based on your profile
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div>
+                        <div class="stat-value" id="applied-count">0</div>
+                        <div class="stat-label">Applied</div>
+                    </div>
+                    <div class="stat-icon purple">✅</div>
+                </div>
+                <div class="stat-change positive">
+                    Track your applications
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div>
+                        <div class="stat-value" id="new-today">0</div>
+                        <div class="stat-label">New Today</div>
+                    </div>
+                    <div class="stat-icon orange">🆕</div>
+                </div>
+                <div class="stat-change positive">
+                    ↗ Last 24 hours
+                </div>
+            </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="filters">
+            <div class="filters-header">
+                <h3>🔍 Filters</h3>
+                <button class="btn btn-secondary btn-small" onclick="clearFilters()">Clear</button>
+            </div>
+            <div class="filters-grid">
+                <div class="filter-group">
+                    <label>Source</label>
+                    <select class="filter-input" id="filter-source" onchange="applyFilters()">
+                        <option value="">All Sources</option>
+                        <option value="email">📧 Email</option>
+                        <option value="linkedin">💼 LinkedIn</option>
+                        <option value="firecrawl">🔥 Firecrawl</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Min Match Score</label>
+                    <select class="filter-input" id="filter-score" onchange="applyFilters()">
+                        <option value="0">Any Score</option>
+                        <option value="0.5">50%+</option>
+                        <option value="0.7">70%+</option>
+                        <option value="0.8">80%+</option>
+                        <option value="0.9">90%+</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Status</label>
+                    <select class="filter-input" id="filter-status" onchange="applyFilters()">
+                        <option value="">All</option>
+                        <option value="not-applied">Not Applied</option>
+                        <option value="applied">Applied</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Search</label>
+                    <input type="text" class="filter-input" id="filter-search" placeholder="Job title, company..." oninput="applyFilters()">
+                </div>
+            </div>
+        </div>
+
+        <!-- Jobs List -->
+        <div class="jobs-section">
+            <div class="jobs-header">
+                <h2 class="jobs-title">📋 Job Listings</h2>
+                <span class="jobs-count" id="jobs-count">Loading...</span>
+            </div>
+            <div id="jobs-container">
+                <div class="loading">
+                    <div class="spinner"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Job Detail Modal -->
+    <div class="modal-overlay" id="job-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modal-title">Job Details</h3>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="modal-body">
+                <!-- Content loaded dynamically -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal()">Close</button>
+                <button class="btn btn-primary" id="modal-apply-btn" onclick="markApplied()">Mark as Applied</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let jobs = [];
+        let currentJobId = null;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            loadJobs();
+        });
+
+        // Load jobs from API
+        async function loadJobs() {
+            try {
+                const response = await fetch('/api/jobs');
+                jobs = await response.json();
+                updateStats();
+                renderJobs();
+            } catch (error) {
+                console.error('Error loading jobs:', error);
+                document.getElementById('jobs-container').innerHTML = `
+                    <div style="text-align: center; padding: 3rem; color: var(--text-secondary);">
+                        <p>Error loading jobs. Please try again.</p>
+                        <button class="btn btn-primary" onclick="loadJobs()" style="margin-top: 1rem;">Retry</button>
+                    </div>
+                `;
+            }
+        }
+
+        // Update statistics
+        function updateStats() {
+            document.getElementById('total-jobs').textContent = jobs.length;
+            document.getElementById('high-match').textContent = jobs.filter(j => j.match_score >= 0.8).length;
+            document.getElementById('applied-count').textContent = jobs.filter(j => j.applied).length;
+            
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('new-today').textContent = jobs.filter(j => 
+                j.posted_date && j.posted_date.includes(today)
+            ).length;
+        }
+
+        // Render jobs list
+        function renderJobs(filteredJobs = null) {
+            const container = document.getElementById('jobs-container');
+            const displayJobs = filteredJobs || jobs;
+            
+            document.getElementById('jobs-count').textContent = `${displayJobs.length} jobs found`;
+            
+            if (displayJobs.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align: center; padding: 3rem; color: var(--text-secondary);">
+                        <p>No jobs found matching your criteria.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = displayJobs.map(job => `
+                <div class="job-card ${job.applied ? 'applied' : ''}" onclick="openJobDetail('${job.id}')">
+                    <div class="job-header">
+                        <div class="job-title-section">
+                            <div class="job-title">${job.title}</div>
+                            <div class="job-company">${job.company}</div>
+                        </div>
+                        <div class="job-match-score">${Math.round(job.match_score * 100)}%</div>
+                    </div>
+                    <div class="job-details">
+                        <div class="job-detail">📍 ${job.location}</div>
+                        <div class="job-detail">📅 ${formatDate(job.posted_date)}</div>
+                        ${job.salary_range ? `<div class="job-detail">💰 ${job.salary_range}</div>` : ''}
+                    </div>
+                    <div class="job-description">${job.description}</div>
+                    <div class="job-footer">
+                        <span class="job-source">${getSourceIcon(job.source)} ${job.source}</span>
+                        <div class="job-actions">
+                            ${job.applied ? 
+                                '<span style="color: var(--success);">✅ Applied</span>' : 
+                                '<button class="btn btn-primary btn-small" onclick="event.stopPropagation(); openJobDetail(\'' + job.id + '\')">View Details</button>'
+                            }
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Apply filters
+        function applyFilters() {
+            const source = document.getElementById('filter-source').value;
+            const minScore = parseFloat(document.getElementById('filter-score').value);
+            const status = document.getElementById('filter-status').value;
+            const search = document.getElementById('filter-search').value.toLowerCase();
+            
+            let filtered = jobs;
+            
+            if (source) {
+                filtered = filtered.filter(j => j.source === source);
+            }
+            
+            if (minScore > 0) {
+                filtered = filtered.filter(j => j.match_score >= minScore);
+            }
+            
+            if (status === 'applied') {
+                filtered = filtered.filter(j => j.applied);
+            } else if (status === 'not-applied') {
+                filtered = filtered.filter(j => !j.applied);
+            }
+            
+            if (search) {
+                filtered = filtered.filter(j => 
+                    j.title.toLowerCase().includes(search) ||
+                    j.company.toLowerCase().includes(search) ||
+                    j.description.toLowerCase().includes(search)
+                );
+            }
+            
+            renderJobs(filtered);
+        }
+
+        // Clear filters
+        function clearFilters() {
+            document.getElementById('filter-source').value = '';
+            document.getElementById('filter-score').value = '0';
+            document.getElementById('filter-status').value = '';
+            document.getElementById('filter-search').value = '';
+            renderJobs(jobs);
+        }
+
+        // Open job detail modal
+        function openJobDetail(jobId) {
+            const job = jobs.find(j => j.id === jobId);
+            if (!job) return;
+            
+            currentJobId = jobId;
+            document.getElementById('modal-title').textContent = job.title;
+            document.getElementById('modal-body').innerHTML = `
+                <div style="margin-bottom: 1.5rem;">
+                    <h4 style="color: var(--primary); margin-bottom: 0.5rem;">${job.company}</h4>
+                    <div style="display: flex; gap: 1rem; flex-wrap: wrap; color: var(--text-secondary);">
+                        <span>📍 ${job.location}</span>
+                        <span>📅 ${formatDate(job.posted_date)}</span>
+                        <span>🎯 Match: ${Math.round(job.match_score * 100)}%</span>
+                        <span>${getSourceIcon(job.source)} ${job.source}</span>
+                    </div>
+                </div>
+                <div style="margin-bottom: 1.5rem;">
+                    <h5 style="margin-bottom: 0.75rem;">Description</h5>
+                    <p style="line-height: 1.8; color: var(--text-secondary);">${job.description || 'No description available.'}</p>
+                </div>
+                ${job.url ? `
+                <div style="margin-bottom: 1.5rem;">
+                    <a href="${job.url}" target="_blank" class="btn btn-primary" style="text-decoration: none;">
+                        🔗 View Original Posting
+                    </a>
+                </div>
+                ` : ''}
+                ${job.notes ? `
+                <div style="background: var(--bg-dark); padding: 1rem; border-radius: 8px;">
+                    <h5 style="margin-bottom: 0.5rem;">📝 Notes</h5>
+                    <p style="color: var(--text-secondary);">${job.notes}</p>
+                </div>
+                ` : ''}
+            `;
+            
+            const applyBtn = document.getElementById('modal-apply-btn');
+            if (job.applied) {
+                applyBtn.textContent = '✅ Already Applied';
+                applyBtn.disabled = true;
+                applyBtn.style.opacity = '0.5';
+            } else {
+                applyBtn.textContent = 'Mark as Applied';
+                applyBtn.disabled = false;
+                applyBtn.style.opacity = '1';
+            }
+            
+            document.getElementById('job-modal').classList.add('active');
+        }
+
+        // Close modal
+        function closeModal() {
+            document.getElementById('job-modal').classList.remove('active');
+            currentJobId = null;
+        }
+
+        // Mark job as applied
+        async function markApplied() {
+            if (!currentJobId) return;
+            
+            try {
+                const response = await fetch(`/api/jobs/${currentJobId}/apply`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ notes: 'Applied via Job Platform' })
+                });
+                
+                if (response.ok) {
+                    const job = jobs.find(j => j.id === currentJobId);
+                    if (job) {
+                        job.applied = true;
+                        job.notes = 'Applied via Job Platform';
+                    }
+                    updateStats();
+                    renderJobs();
+                    closeModal();
+                }
+            } catch (error) {
+                console.error('Error marking as applied:', error);
+                alert('Error marking job as applied. Please try again.');
+            }
+        }
+
+        // Refresh jobs
+        async function refreshJobs() {
+            const btn = document.querySelector('.btn-secondary');
+            btn.disabled = true;
+            btn.innerHTML = '🔄 Refreshing...';
+            
+            try {
+                await fetch('/api/jobs/refresh', { method: 'POST' });
+                await loadJobs();
+            } catch (error) {
+                console.error('Error refreshing jobs:', error);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '🔄 Refresh';
+            }
+        }
+
+        // Export jobs
+        async function exportJobs() {
+            try {
+                const response = await fetch('/api/jobs/export?format=json');
+                const blob = await response.blob();
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `jobs-${new Date().toISOString().split('T')[0]}.json`;
+                document.body.appendChild(a);
+                a.click();
+                window.URL.revokeObjectURL(url);
+                document.body.removeChild(a);
+            } catch (error) {
+                console.error('Error exporting jobs:', error);
+                alert('Error exporting jobs. Please try again.');
+            }
+        }
+
+        // Helper functions
+        function formatDate(dateStr) {
+            if (!dateStr) return 'Unknown';
+            try {
+                const date = new Date(dateStr);
+                return date.toLocaleDateString('en-US', { 
+                    month: 'short', 
+                    day: 'numeric', 
+                    year: 'numeric' 
+                });
+            } catch {
+                return dateStr;
+            }
+        }
+
+        function getSourceIcon(source) {
+            const icons = {
+                'email': '📧',
+                'linkedin': '💼',
+                'firecrawl': '🔥',
+                'indeed': '🌐',
+                'glassdoor': '🚪'
+            };
+            return icons[source] || '📄';
+        }
+
+        // Close modal on overlay click
+        document.getElementById('job-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'job-modal') {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>

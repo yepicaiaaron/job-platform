@@ -1,0 +1,40 @@
+{
+  "name": "Aaron's Job Platform",
+  "version": "1.0.0",
+  "description": "Interactive job application platform with multi-source aggregation",
+  "sources": {
+    "email": {
+      "enabled": true,
+      "provider": "imap",
+      "filter_keywords": ["job", "opportunity", "position", "hiring", "career", "application"]
+    },
+    "linkedin": {
+      "enabled": true,
+      "use_aimfox": true,
+      "use_cli": true
+    },
+    "firecrawl": {
+      "enabled": true,
+      "sources": [
+        "https://www.linkedin.com/jobs",
+        "https://www.indeed.com",
+        "https://www.glassdoor.com",
+        "https://www.ziprecruiter.com",
+        "https://angel.co/jobs"
+      ]
+    }
+  },
+  "user_profile": {
+    "name": "Aaron Jones",
+    "email": "aaron@aaronjones.tech",
+    "title": "Software Engineer",
+    "location": "Remote",
+    "skills": ["Python", "JavaScript", "React", "Node.js", "AI/ML"],
+    "experience_years": 5
+  },
+  "platform": {
+    "port": 3000,
+    "theme": "modern",
+    "refresh_interval": 3600
+  }
+}
